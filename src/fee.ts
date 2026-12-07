@@ -22,6 +22,16 @@ export function isZeroFee(
   return feeTokens(principal, feeBps, inRangeSec, windowSec).tokens === 0;
 }
 
+/** True when the truncating product yields at least one token. */
+export function isPositiveFee(
+  principal: number,
+  feeBps: number,
+  inRangeSec: number,
+  windowSec: number
+): boolean {
+  return feeTokens(principal, feeBps, inRangeSec, windowSec).tokens > 0;
+}
+
 /** True when every second of the window was in range. */
 export function isFullWindowFee(
   principal: number,
