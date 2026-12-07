@@ -11,3 +11,25 @@ export function feeTokens(principal: number, feeBps: number, inRangeSec: number,
   const tokens = (BigInt(principal) * BigInt(feeBps) * BigInt(inRangeSec)) / (10_000n * BigInt(windowSec));
   return { tokens: Number(tokens) };
 }
+
+/** True when the truncating product yields zero tokens. */
+export function isZeroFee(
+  principal: number,
+  feeBps: number,
+  inRangeSec: number,
+  windowSec: number
+): boolean {
+  return feeTokens(principal, feeBps, inRangeSec, windowSec).tokens === 0;
+}
+
+/** True when every second of the window was in range. */
+export function isFullWindowFee(
+  principal: number,
+  feeBps: number,
+  inRangeSec: number,
+  windowSec: number
+): boolean {
+  // Validate via feeTokens first
+  feeTokens(principal, feeBps, inRangeSec, windowSec);
+  return inRangeSec === windowSec;
+}
