@@ -43,3 +43,14 @@ export function isFullWindowFee(
   feeTokens(principal, feeBps, inRangeSec, windowSec);
   return inRangeSec === windowSec;
 }
+
+/** True when principal is zero (validates the other args via feeTokens). */
+export function isZeroPrincipal(
+  principal: number,
+  feeBps: number,
+  inRangeSec: number,
+  windowSec: number
+): boolean {
+  feeTokens(principal, feeBps, inRangeSec, windowSec);
+  return principal === 0;
+}
