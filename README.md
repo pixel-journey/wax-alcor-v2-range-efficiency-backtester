@@ -12,6 +12,8 @@ This repository multiplies arguments. It does **not** read a pool. The example â
 
 ---
 
+`200` seconds pays `15`, not twice the truncated `7`. The first `13` seconds pay `0`. [DOUBLE-IS-NOT-TWICE.md](DOUBLE-IS-NOT-TWICE.md).
+
 ## Deep educational documentation
 
 | Guide | What it teaches |

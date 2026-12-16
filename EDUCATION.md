@@ -66,6 +66,10 @@ Zero principal, zero fee, or zero seconds each return **0**. None of those is an
 
 ---
 
+## Doubling the truncated 7
+
+`200` seconds of the same window pays `15`, not `14`. The first `13` seconds pay `0`. Second `14` pays `1`. [DOUBLE-IS-NOT-TWICE.md](DOUBLE-IS-NOT-TWICE.md).
+
 ## Masterclass
 
 ### Common mistakes
